@@ -1,5 +1,5 @@
 <?php
-require 'db_connect.php';
+require '../config/db_connect.php';
 
 $sql = "ALTER TABLE bilik ADD COLUMN gambar VARCHAR(255) DEFAULT 'default_room.png' AFTER kapasiti";
 if (pg_query($sambungan, $sql)) {

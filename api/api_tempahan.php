@@ -3,7 +3,7 @@
 //  API Tempahan — JSON endpoint untuk paparan kalendar
 // ============================================================
 session_start();
-require_once 'db_connect.php';
+require_once '../config/db_connect.php';
 
 header('Content-Type: application/json; charset=utf-8');
 

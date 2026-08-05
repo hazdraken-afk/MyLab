@@ -1,10 +1,10 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+require_once '../config/db_connect.php';
 
 // Hanya admin boleh padam bilik
 if (!isset($_SESSION['email']) || $_SESSION['peranan'] !== 'admin') {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -22,15 +22,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id_bilik'])) {
             if ($nama_gambar !== 'default_room.png' && file_exists('assets/img/rooms/' . $nama_gambar)) {
                 unlink('assets/img/rooms/' . $nama_gambar);
             }
-            header('Location: rooms.php?status=terpadam');
+            header('Location: ../rooms.php?status=terpadam');
         } else {
-            header('Location: rooms.php?status=ralat_padam');
+            header('Location: ../rooms.php?status=ralat_padam');
         }
     } else {
-        header('Location: rooms.php');
+        header('Location: ../rooms.php');
     }
 } else {
-    header('Location: rooms.php');
+    header('Location: ../rooms.php');
 }
 exit;
 ?>

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+require_once 'config/db_connect.php';
 require_once 'telegram.php';
 
 if (!isset($_SESSION['email'])) {
@@ -154,7 +154,7 @@ if ($adalah_admin) {
      (SELECT id_penilaian FROM penilaian WHERE id_tempahan = t.id_tempahan LIMIT 1) AS id_penilaian
      FROM tempahan t
      JOIN pengguna p ON t.email = p.email
-     ORDER BY FIELD(t.status,'menunggu','diluluskan','ditolak'), t.tarikh_tempahan DESC, t.masa_mula DESC");
+     ORDER BY CASE t.status WHEN 'menunggu' THEN 1 WHEN 'diluluskan' THEN 2 WHEN 'ditolak' THEN 3 ELSE 4 END, t.tarikh_tempahan DESC, t.masa_mula DESC");
 } else {
   $senarai_tempahan = pg_query($sambungan,
     "SELECT t.*, p.nama_pemohon,
@@ -391,7 +391,7 @@ require_once 'includes/header.php';
     el.gridKalendar.classList.add('kabur');
 
     try {
-      const resp = await fetch(`api_tempahan.php?bulan=${state.bulan}&tahun=${state.tahun}`);
+      const resp = await fetch(`api/api_tempahan.php?bulan=${state.bulan}&tahun=${state.tahun}`);
       const data = await resp.json();
       state.tempahan = data.tempahan || [];
     } catch (e) {
@@ -800,7 +800,7 @@ require_once 'includes/header.php';
       </div>
       <div class="modal-footer border-0">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-        <form method="POST" action="booking_delete.php">
+        <form method="POST" action="actions/booking_delete.php">
           <input type="hidden" name="id_tempahan" id="inputIdTempahan">
           <button type="submit" class="btn btn-danger">
             <i class="bi bi-trash-fill me-1"></i>Ya, Padam
@@ -973,7 +973,7 @@ async function prosesKelulusanTempahan(btn) {
   btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
 
   try {
-    const res = await fetch('api_kelulusan.php', {
+    const res = await fetch('api/api_kelulusan.php', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({ jenis, id, keputusan })

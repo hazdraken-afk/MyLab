@@ -11,12 +11,12 @@ $host = "aws-0-ap-northeast-1.pooler.supabase.com";
 $port = "5432";
 $dbname = "postgres";
 $user = "postgres.cqmxqwjnhryvyhckumna";
-$password = "[YOUR-PASSWORD]";
+$password = "Hazdraken1903#";
 
 $sambungan = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$password");
 
 if (!$sambungan) {
-    die("
+  die("
     <div style='font-family:sans-serif;padding:2rem;background:#fff3cd;border:1px solid #ffc107;border-radius:8px;margin:2rem;'>
       <h3 style='color:#856404;'>⚠ Ralat Sambungan Pangkalan Data</h3>
       <p>Tidak dapat menyambung ke Supabase PostgreSQL.</p>

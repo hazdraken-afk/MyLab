@@ -1,5 +1,5 @@
 <?php
-require 'db_connect.php';
+require '../config/db_connect.php';
 
 $sql = "CREATE TABLE IF NOT EXISTS bilik (
     id_bilik INT NOT NULL AUTO_INCREMENT,

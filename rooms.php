@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+require_once 'config/db_connect.php';
 
 // Hanya admin dibenarkan mengakses halaman ini
 if (!isset($_SESSION['email']) || $_SESSION['peranan'] !== 'admin') {
@@ -224,7 +224,7 @@ require_once 'includes/header.php';
       </div>
       <div class="modal-footer border-0">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-        <form method="POST" action="room_delete.php">
+        <form method="POST" action="actions/room_delete.php">
           <input type="hidden" name="id_bilik" id="inputIdPadam">
           <button type="submit" class="btn btn-danger">
             <i class="bi bi-trash-fill me-1"></i>Ya, Padam

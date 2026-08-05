@@ -4,7 +4,7 @@
 //  URL: http://localhost/e-library/setup.php
 // ============================================================
 
-require_once 'db_connect.php';
+require_once '../config/db_connect.php';
 
 echo "<div style='font-family:Poppins,sans-serif;max-width:700px;margin:2rem auto;padding:2rem;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.1);'>";
 echo "<h2 style='color:#003366;'>⚙ Persediaan Pangkalan Data MyLab</h2>";

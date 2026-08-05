@@ -107,7 +107,7 @@ $adalah_admin    = ($sudah_log_masuk && isset($_SESSION['peranan']) && $_SESSION
             <li><hr class="dropdown-divider"></li>
             <?php endif; ?>
             <li>
-              <a class="dropdown-item text-danger" href="logout.php">
+              <a class="dropdown-item text-danger" href="actions/logout.php">
                 <i class="bi bi-box-arrow-right me-2"></i>Log Keluar
               </a>
             </li>

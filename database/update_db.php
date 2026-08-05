@@ -1,5 +1,5 @@
 <?php
-require_once 'db_connect.php';
+require_once '../config/db_connect.php';
 
 $queries = [
     "ALTER TABLE pengguna MODIFY peranan ENUM('pelajar', 'pensyarah', 'admin') NOT NULL DEFAULT 'pensyarah'",

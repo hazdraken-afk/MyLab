@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+require_once 'config/db_connect.php';
 
 $sudah_log_masuk = isset($_SESSION['email']);
 $adalah_admin    = ($sudah_log_masuk && isset($_SESSION['peranan']) && $_SESSION['peranan'] === 'admin');
@@ -44,7 +44,7 @@ $r3 = pg_query($sambungan,
   "SELECT t.*, p.nama_pemohon
    FROM tempahan t
    JOIN pengguna p ON t.email = p.email
-   ORDER BY FIELD(t.status,'menunggu','diluluskan','ditolak'), t.tarikh_tempahan DESC, t.masa_mula DESC
+   ORDER BY CASE t.status WHEN 'menunggu' THEN 1 WHEN 'diluluskan' THEN 2 WHEN 'ditolak' THEN 3 ELSE 4 END, t.tarikh_tempahan DESC, t.masa_mula DESC
    LIMIT 5");
 
 // Kiraan menunggu kelulusan (admin sahaja)
@@ -263,7 +263,7 @@ require_once 'includes/header.php';
   Chart.defaults.font.family = 'Inter, sans-serif';
 
   try {
-    const res = await fetch('api_statistik.php');
+    const res = await fetch('api/api_statistik.php');
     const data = await res.json();
 
     // Fungsi utiliti untuk gradient (Bar)

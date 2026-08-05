@@ -570,7 +570,7 @@
         el.grid.style.display = 'none';
         el.loading.classList.remove('d-none');
         try {
-          const res = await fetch(`api_tempahan.php?bulan=${state.bulan}&tahun=${state.tahun}`);
+          const res = await fetch(`api/api_tempahan.php?bulan=${state.bulan}&tahun=${state.tahun}`);
           const data = await res.json();
           state.tempahan = data.tempahan || [];
         } catch(e) {

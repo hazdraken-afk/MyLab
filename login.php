@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db_connect.php';
+require_once 'config/db_connect.php';
 
 // Jika sudah log masuk, redirect ke halaman utama
 if (isset($_SESSION['email'])) {
