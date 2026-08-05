@@ -1,0 +1,9 @@
+# Ignore error logs
+error_log
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore old backup databases (just in case they have it)
+*.sql.gz
